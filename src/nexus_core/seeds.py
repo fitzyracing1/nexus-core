@@ -76,6 +76,18 @@ class SeedPack:
     def ids(self) -> list[str]:
         return self._store.ids()
 
+    def category(self, seed_id: str) -> str:
+        return self._store.get(seed_id).seed.category
+
+    def describe(self, seed_id: str) -> dict:
+        seed = self._store.get(seed_id).seed
+        return {"seed_id": seed.seed_id, "version": seed.version, "description": seed.description,
+                "tags": list(seed.tags), "required_permissions": list(seed.required_permissions)}
+
+    def skill_ids(self) -> list[str]:
+        """Skill seeds only: tiny model seeds (category 'model', see nexus_core.models) are excluded."""
+        return [s for s in self.ids() if self.category(s) != "model"]
+
     def report(self, seed_id: str) -> SeedReport:
         v = self._store.verdict(seed_id)
         return SeedReport(seed_id, v.ok, v.signer, tuple(v.problems()) if not v.ok else ())
@@ -96,7 +108,8 @@ class SeedPack:
     def route(self, task: str, *, limit: int = 3) -> list[str]:
         """Suggest verified seeds for a task (uasp's SeedRouter over verified seeds only)."""
         router = SeedRouter(self._store.registry(verified_only=True))
-        return [s.seed_id for s in router.recommend(task, limit=limit)]
+        skills = set(self.skill_ids())
+        return [s.seed_id for s in router.recommend(task, limit=limit + len(self.ids())) if s.seed_id in skills][:limit]
 
     def prepare(self, task: str, seed_ids: list[str], *, agent_id: str = "nexus-core-app") -> str:
         """Return system instructions built from verified, permitted seeds.
@@ -105,6 +118,9 @@ class SeedPack:
         unpinned or flagged, and ``SeedPermissionError`` for permissions the app has not granted.
         """
         self._store.require_usable(list(seed_ids))
+        for sid in seed_ids:
+            if self.category(sid) == "model":
+                raise SecurityError(f"seed '{sid}' is a model seed, not a skill; load it with nexus_core.models")
         runtime = SeedRuntime(self._store.registry(verified_only=True),
                               allowed_permissions=self.allowed_permissions,
                               approved_high_risk=self.approved_high_risk)

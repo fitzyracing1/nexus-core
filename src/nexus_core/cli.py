@@ -9,10 +9,28 @@ from . import __version__
 from .approvals import ApprovalError, ApprovalQueue
 
 
+def _db_path(args: argparse.Namespace) -> str:
+    if args.db:
+        return args.db
+    from .config import ConfigError, load_config
+    try:
+        return str(load_config(getattr(args, "config", None)).queue_db)
+    except ConfigError as exc:
+        raise ApprovalError(str(exc)) from None
+
+
 def _queue(args: argparse.Namespace) -> ApprovalQueue:
-    # The CLI never executes anything: it is always a dry-run view. Apps run approved
-    # items through their own live queue, where their executors are registered.
-    return ApprovalQueue(args.db, dry_run=True)
+    """A dry-run view by default. ``approve --live`` (a human at a terminal) also runs the item."""
+    live = bool(getattr(args, "live", False))
+    queue = ApprovalQueue(_db_path(args), dry_run=not live)
+    if live:
+        # Only browser actions have a built-in executor, and it needs the nexus-ai bridge.
+        # Anything else stays "approved": the human carries it out and nothing runs by itself.
+        from .browser import BridgeDriver, GatedBrowser
+        from .config import load_config
+        cfg = load_config(getattr(args, "config", None))
+        GatedBrowser(BridgeDriver(cfg.bridge_url), queue, source="cli")
+    return queue
 
 
 def _models(args: argparse.Namespace) -> int:
@@ -51,13 +69,17 @@ def main(argv: list[str] | None = None) -> int:
     sub = p.add_subparsers(dest="cmd", required=True)
 
     q = sub.add_parser("queue", help="list, approve or reject queued outward actions")
-    q.add_argument("--db", required=True, help="path to the app's approval queue (SQLite file)")
+    q.add_argument("--db", help="approval queue SQLite file (default: from the config / NEXUS_QUEUE_DB)")
+    q.add_argument("--config", help="JSON config file (or set NEXUS_CORE_CONFIG)")
     qs = q.add_subparsers(dest="qcmd", required=True)
     ql = qs.add_parser("list")
     ql.add_argument("--status")
     qa = qs.add_parser("approve")
     qa.add_argument("id", type=int)
-    qa.add_argument("--by", required=True, help="who approved it")
+    qa.add_argument("--by", required=True, help="who approved it (a human)")
+    qa.add_argument("--live", action="store_true",
+                    help="also RUN the approved item (browser actions only, through the nexus-ai bridge). "
+                         "Without --live approval is recorded and nothing runs.")
     qr = qs.add_parser("reject")
     qr.add_argument("id", type=int)
     qr.add_argument("--reason", default="")
@@ -65,6 +87,10 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("seeds", help="verify an app's signed seeds")
     s.add_argument("--dir", required=True)
     s.add_argument("--trust")
+
+    mc_ = sub.add_parser("mcp", help="run the MCP server (stdio) so an AI agent can use nexus-core")
+    from .mcp.cli import add_arguments as _mcp_args
+    _mcp_args(mc_)
 
     m = sub.add_parser("models", help="describe or verify tiny signed model seeds (needs the models extra)")
     ms = m.add_subparsers(dest="mcmd", required=True)
@@ -82,6 +108,9 @@ def main(argv: list[str] | None = None) -> int:
 
     args = p.parse_args(argv)
     try:
+        if args.cmd == "mcp":
+            from .mcp.cli import run as _run_mcp
+            return _run_mcp(args)
         if args.cmd == "models":
             return _models(args)
         if args.cmd == "queue":

@@ -21,6 +21,8 @@ dev = ["pytest>=8"]
 # numpy for nexus_core.models. The two pinned git dependencies are in requirements-models.txt
 # (install them with --no-deps; see that file for why).
 models = ["numpy>=1.22"]
+# the official MCP Python SDK (2.x: MCPServer) for `nexus-core mcp`
+mcp = ["mcp>=2.0,<3"]
 
 [project.scripts]
 nexus-core = "nexus_core.cli:main"

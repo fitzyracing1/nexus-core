@@ -23,7 +23,7 @@ jobs:
       - name: Install (uasp comes from its pinned git commit)
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[dev,models]"
+          pip install -e ".[dev,models,mcp]"
       - name: Install pinned model dependencies (subbit and nexus-ai-sub-nano at fixed commits)
         run: pip install --no-deps -r requirements-models.txt
       - name: Tests
@@ -36,3 +36,5 @@ jobs:
         run: nexus-core models check --dir examples/local_models
       - name: Example local models run (rebuilt from seeds, offline)
         run: python examples/local_models/app.py
+      - name: MCP server lists its tools (fake browser, no network)
+        run: NEXUS_BROWSER_DRIVER=fake nexus-core mcp --app-dir examples/local_models --queue-db "$RUNNER_TEMP/q.db" --list-tools
