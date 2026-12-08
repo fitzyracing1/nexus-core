@@ -1,0 +1,29 @@
+{
+  "lockfile_version": 1,
+  "seeds": {
+    "ipv4-header-recovery": {
+      "version": "1.0.0",
+      "sha256": "3e4f1400250dffb25aa82318ffb94840061c01565ed83ff2ea8d43f72c5f7535",
+      "signer": "ed25519:349662c23a8a33e0",
+      "source": "seeds-src/ipv4-header-recovery.seed.json"
+    },
+    "mnist-digits-0-09": {
+      "version": "1.0.0",
+      "sha256": "d6b541a6b59c31f690a3484fe7f9dfa3980a2f11d25bc3b987c3245a33e17c0e",
+      "signer": "ed25519:349662c23a8a33e0",
+      "source": "seeds-src/mnist-digits-0-09.seed.json"
+    },
+    "mnist-digits-0-28": {
+      "version": "1.0.0",
+      "sha256": "59abc1c2d4496d595f202638ce34d7371d870ab2a329b837efe7b529eb807e16",
+      "signer": "ed25519:349662c23a8a33e0",
+      "source": "seeds-src/mnist-digits-0-28.seed.json"
+    },
+    "mnist-digits-0-53": {
+      "version": "1.0.0",
+      "sha256": "9a0a35c8e65848c64f79662315a82c9367efbee4144013a49a8d7730df0f4693",
+      "signer": "ed25519:349662c23a8a33e0",
+      "source": "seeds-src/mnist-digits-0-53.seed.json"
+    }
+  }
+}

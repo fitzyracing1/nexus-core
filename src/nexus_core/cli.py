@@ -15,6 +15,36 @@ def _queue(args: argparse.Namespace) -> ApprovalQueue:
     return ApprovalQueue(args.db, dry_run=True)
 
 
+def _models(args: argparse.Namespace) -> int:
+    from .models import ModelError, ModelPack, SecurityError, describe_model
+    if args.mcmd == "describe":
+        try:
+            doc = describe_model(args.kind, args.file, seed_id=args.seed_id, expected_accuracy=args.accuracy,
+                                 expected_metric=args.metric, leaderboard=args.leaderboard)
+        except ModelError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        with open(args.out, "w", encoding="utf-8") as fh:
+            fh.write(json.dumps(doc, indent=2) + "\n")
+        print(f"wrote unsigned model seed {args.out}; now: uasp sign --key <key> {args.out}")
+        return 0
+    try:
+        pack = ModelPack(args.dir, trust_path=args.trust)
+    except SecurityError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    bad = 0
+    for sid in pack.ids():
+        try:
+            info = pack.load(sid).info
+            print(f"OK   {sid} {info['architecture']} {info['file_bytes']} bytes, {info['bits_per_weight']} b/w, "
+                  f"expected {info['expected_accuracy']:.4f}")
+        except (SecurityError, ModelError) as exc:
+            bad += 1
+            print(f"FAIL {sid} :: {str(exc).splitlines()[0]}")
+    return 1 if bad else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="nexus-core")
     p.add_argument("--version", action="version", version=f"nexus-core {__version__}")
@@ -36,8 +66,24 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--dir", required=True)
     s.add_argument("--trust")
 
+    m = sub.add_parser("models", help="describe or verify tiny signed model seeds (needs the models extra)")
+    ms = m.add_subparsers(dest="mcmd", required=True)
+    md = ms.add_parser("describe", help="write an UNSIGNED model-seed file (sign it with `uasp sign`)")
+    md.add_argument("--kind", required=True, choices=["mnist-mlp", "ipv4-header-recovery"])
+    md.add_argument("--file", required=True, help="packed model path inside nexus_ai_sub_nano, e.g. models/0.53.sbl1")
+    md.add_argument("--id", required=True, dest="seed_id")
+    md.add_argument("--accuracy", required=True, type=float, help="expected accuracy, 0-1")
+    md.add_argument("--metric", required=True, help="what the accuracy measures")
+    md.add_argument("--leaderboard", action="store_true", help="record the subbit-seeds leaderboard source")
+    md.add_argument("--out", required=True)
+    mc = ms.add_parser("check", help="verify every model seed in a project and rebuild its weights")
+    mc.add_argument("--dir", required=True)
+    mc.add_argument("--trust")
+
     args = p.parse_args(argv)
     try:
+        if args.cmd == "models":
+            return _models(args)
         if args.cmd == "queue":
             queue = _queue(args)
             if args.qcmd == "list":

@@ -5,6 +5,7 @@ Modules:
   browser    nexus-ai browser-driver interface with risky actions gated
   chat       OpenAI-compatible chat loop (key from env, https only)
   seeds      signed skills through the uasp dependency
+  models     tiny signed classifiers rebuilt from seeds (optional extra; not LLMs)
 """
 from .approvals import ApprovalError, ApprovalQueue, Item
 from .browser import BridgeDriver, BrowserDriver, FakeDriver, GatedBrowser, RiskPolicy

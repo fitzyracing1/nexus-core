@@ -18,6 +18,9 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+# numpy for nexus_core.models. The two pinned git dependencies are in requirements-models.txt
+# (install them with --no-deps; see that file for why).
+models = ["numpy>=1.22"]
 
 [project.scripts]
 nexus-core = "nexus_core.cli:main"
