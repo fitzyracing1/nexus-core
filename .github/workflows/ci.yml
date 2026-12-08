@@ -26,6 +26,8 @@ jobs:
           pip install -e ".[dev,models,mcp]"
       - name: Install pinned model dependencies (subbit and nexus-ai-sub-nano at fixed commits)
         run: pip install --no-deps -r requirements-models.txt
+      - name: xai-sdk with the proposed on_unavailable hook (pinned fork commit, for examples/xai_backup)
+        run: pip install -r examples/xai_backup/requirements.txt
       - name: Tests
         run: python -m pytest -q
       - name: Example seeds verify
@@ -38,3 +40,5 @@ jobs:
         run: python examples/local_models/app.py
       - name: MCP server lists its tools (fake browser, no network)
         run: NEXUS_BROWSER_DRIVER=fake nexus-core mcp --app-dir examples/local_models --queue-db "$RUNNER_TEMP/q.db" --list-tools
+      - name: xAI backup example runs (dead local host as xAI, fake backup transport, no network)
+        run: python examples/xai_backup/app.py

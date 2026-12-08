@@ -12,7 +12,7 @@ instead of from scratch, and `nexus-core mcp` exposes them to any AI agent
 | `nexus_core.models` | **Tiny signed models** whose weights are *rebuilt from a generator seed plus scales* (the subbit approach, 0.09 to 0.6 bits per weight) instead of being shipped. Each is a signed *model seed*. `run()` works offline on the CPU. Optional extra. | [subbit](https://github.com/fitzyracing1/subbit), [nexus-ai-sub-nano](https://github.com/fitzyracing1/nexus-ai-sub-nano) (both pinned dependencies), [subbit-seeds](https://github.com/fitzyracing1/subbit-seeds), [seed-library](https://github.com/fitzyracing1/seed-library) |
 | `nexus_core.approvals` | One queue for every outward action: propose, list, approve, reject. **Dry run by default.** | the siteless core outbox pattern (`queue.mjs`) |
 
-Plus two tiny example apps: `examples/page_helper/` (browser, chat, seeds, approvals) and `examples/local_models/` (the `models` module).
+Plus three tiny examples: `examples/page_helper/` (browser, chat, seeds, approvals), `examples/local_models/` (the `models` module) and `examples/xai_backup/` (a user-side backup behind the `on_unavailable` hook proposed for the xAI Python SDK; chat and approvals).
 
 ## Architecture
 
