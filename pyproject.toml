@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexus-core"
+version = "0.1.0"
+description = "Shared base for building AI apps: gated browser driver, chat, signed seeds and an approval queue."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Joshua Martin Almeida" }]
+dependencies = [
+  # uasp is a dependency, not vendored code. Pinned to the uasp main commit
+  # 79c77f8 (merge of PR #2). Bump deliberately after reviewing uasp changes.
+  "uasp @ git+https://github.com/fitzyracing1/uasp@79c77f8a22b8f43905c376b77e6971762a26c2e9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+nexus-core = "nexus_core.cli:main"
+
+[project.urls]
+Repository = "https://github.com/fitzyracing1/nexus-core"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,28 @@
+{
+  "seed_id": "page-summary",
+  "version": "1.0.0",
+  "description": "Read a web page and summarise it in a few plain sentences.",
+  "tags": [
+    "web",
+    "summary",
+    "reading"
+  ],
+  "triggers": [
+    "summarise this page",
+    "what does this page say",
+    "tl;dr of a website"
+  ],
+  "required_permissions": [
+    "web.read"
+  ],
+  "instructions": [
+    "Open the page the user names with navigate, then read it with get_text.",
+    "Summarise the main points in three to five short sentences.",
+    "Only state what the page itself says; say so when the page could not be read."
+  ],
+  "signature": {
+    "algorithm": "ed25519",
+    "public_key": "K4+MI7LAcxOd+ZfYjIm5wXlPowc/rpytfSfrgfPs8ak=",
+    "value": "TiY8jTJhWUTa4TgDuBys125aH6PU0bP/ocG5iZP1ipYXrDmsY1bbTibDvg05FyU8WJ4U8K29H7iXVkQ8vbldCw=="
+  }
+}
