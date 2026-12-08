@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "keys": [
+    {
+      "public_key": "K4+MI7LAcxOd+ZfYjIm5wXlPowc/rpytfSfrgfPs8ak=",
+      "name": "nexus-core example (THROWAWAY TEST KEY)",
+      "note": "Throwaway key generated for the example app only. Not Joshua Almeida's key. Re-sign with your own key before real use."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "seed_id": "ipv4-header-recovery",
+  "version": "1.0.0",
+  "description": "Tiny signed model (recovers source and destination IPv4 addresses from a corrupted 20-byte header). A small classifier, not a language model.",
+  "tags": [
+    "model",
+    "tiny",
+    "offline",
+    "ipv4-header-recovery"
+  ],
+  "category": "model",
+  "required_permissions": [],
+  "inputs": {
+    "model_type": "ipv4-header-recovery",
+    "generator_seed": "2",
+    "block": "32",
+    "seed_bits": "12",
+    "scale_bits": "4",
+    "architecture": "196-256-128-64",
+    "expected_accuracy": "0.7148",
+    "expected_metric": "exact-IP accuracy on mixed synthetic header corruption (model's own validation set)",
+    "scales_sha256": "e64c3e63-cb0d6b8f-86e28fd8-79bf2c72-286342ad-66eb3752-51942f32-3b4c94ef",
+    "weights_sha256": "14023d04-52bf7ae0-b225dc51-c2b7684e-e779f7a2-85e27fe3-69c3615f-b18d6cdd",
+    "file_sha256": "d9f91119-3babf3e6-afa52f6b-d8eb6056-5af5861f-cb5fff20-9040c4eb-5ab26f50",
+    "file_bytes": "6741",
+    "stored_bytes": "6664",
+    "bits_per_weight": "0.58211",
+    "source_repo": "fitzyracing1/nexus-ai-sub-nano",
+    "source_commit": "7238e791-aacc098a-bd4a2547-ae0c8223-9d4651ec",
+    "source_package": "nexus_ai_sub_nano",
+    "source_file": "ip/models/header.sbl1",
+    "codec_repo": "fitzyracing1/subbit",
+    "codec_commit": "0897ba28-133f95cb-9eb667ff-8a2b120e-83eb58a4"
+  },
+  "instructions": [
+    "Local inference only: weights are rebuilt from a generator seed and scales, with no network access.",
+    "This is a small classifier, not a language model; use the chat module for any LLM work."
+  ],
+  "signature": {
+    "algorithm": "ed25519",
+    "public_key": "K4+MI7LAcxOd+ZfYjIm5wXlPowc/rpytfSfrgfPs8ak=",
+    "value": "nBBvViy7XQG7NZ/PwVDxL9+hvEjkv/t4V0tVsoCSHlzvXMPmb24gqIkhkI1gI8G5plQWLsYR1yu6w1OmN9kyBQ=="
+  }
+}

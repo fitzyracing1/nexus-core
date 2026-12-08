@@ -1,0 +1,46 @@
+{
+  "seed_id": "mnist-digits-0-53",
+  "version": "1.0.0",
+  "description": "Tiny signed model (reads a 28x28 handwritten digit (0-9)). A small classifier, not a language model.",
+  "tags": [
+    "model",
+    "tiny",
+    "offline",
+    "mnist-mlp"
+  ],
+  "category": "model",
+  "required_permissions": [],
+  "inputs": {
+    "model_type": "mnist-mlp",
+    "generator_seed": "1587",
+    "block": "32",
+    "seed_bits": "12",
+    "scale_bits": "4",
+    "architecture": "784-256-128-10",
+    "expected_accuracy": "0.9701",
+    "expected_metric": "mnist-test-top1 (10,000-image MNIST test set)",
+    "scales_sha256": "7ddb301e-74e6d358-c4a80ec5-7294a588-16abf9aa-186f7a76-ea782767-e1f6813b",
+    "weights_sha256": "fad70f7d-23b5ae6c-5c8c7b9e-28568031-9a1032f0-f37742c8-f4cc4fe8-45463edb",
+    "file_sha256": "1e35a7a0-0858c23b-5205a424-bc3dea1b-db95480e-73c8801f-90eb425e-a82ac226",
+    "file_bytes": "15607",
+    "stored_bytes": "15532",
+    "bits_per_weight": "0.52842",
+    "source_repo": "fitzyracing1/nexus-ai-sub-nano",
+    "source_commit": "7238e791-aacc098a-bd4a2547-ae0c8223-9d4651ec",
+    "source_package": "nexus_ai_sub_nano",
+    "source_file": "models/0.53.sbl1",
+    "codec_repo": "fitzyracing1/subbit",
+    "codec_commit": "0897ba28-133f95cb-9eb667ff-8a2b120e-83eb58a4",
+    "leaderboard_repo": "fitzyracing1/subbit-seeds",
+    "leaderboard_commit": "c501131b-32a373b9-edda4433-bdb8db31-14141a1f"
+  },
+  "instructions": [
+    "Local inference only: weights are rebuilt from a generator seed and scales, with no network access.",
+    "This is a small classifier, not a language model; use the chat module for any LLM work."
+  ],
+  "signature": {
+    "algorithm": "ed25519",
+    "public_key": "K4+MI7LAcxOd+ZfYjIm5wXlPowc/rpytfSfrgfPs8ak=",
+    "value": "incs73DyKC+CNUuZWTne1GeZZT36jgY6Mgp4YSLX8Q81tfScLyIl9eVKA9PSpASW+Cp8HJlX7zVn4Db93C/tCA=="
+  }
+}

@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install (uasp comes from its pinned git commit)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev,models]"
+      - name: Install pinned model dependencies (subbit and nexus-ai-sub-nano at fixed commits)
+        run: pip install --no-deps -r requirements-models.txt
+      - name: Tests
+        run: python -m pytest -q
+      - name: Example seeds verify
+        run: nexus-core seeds --dir examples/page_helper
+      - name: Example app runs (offline demo mode, fake browser)
+        run: python examples/page_helper/app.py "summarise https://example.com"
+      - name: Example model seeds verify and rebuild
+        run: nexus-core models check --dir examples/local_models
+      - name: Example local models run (rebuilt from seeds, offline)
+        run: python examples/local_models/app.py

@@ -1,0 +1,17 @@
+{
+  "lockfile_version": 1,
+  "seeds": {
+    "page-summary": {
+      "version": "1.0.0",
+      "sha256": "a224e1f31ff68d9ba3b1ca91ef49359865510ffc90b7e9f235304c7ca1da6f48",
+      "signer": "ed25519:349662c23a8a33e0",
+      "source": "seeds-src/page-summary.seed.json"
+    },
+    "post-draft": {
+      "version": "1.0.0",
+      "sha256": "e48fc94de29c0b9118371fa1a18823854b5edf8319cd81cd063307c1847a87f4",
+      "signer": "ed25519:349662c23a8a33e0",
+      "source": "seeds-src/post-draft.seed.json"
+    }
+  }
+}

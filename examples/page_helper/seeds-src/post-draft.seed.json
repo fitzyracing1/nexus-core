@@ -1,0 +1,28 @@
+{
+  "seed_id": "post-draft",
+  "version": "1.0.0",
+  "description": "Draft a short social post about a page and queue it for the owner's approval.",
+  "tags": [
+    "social",
+    "post",
+    "draft"
+  ],
+  "triggers": [
+    "draft a post about this page",
+    "write a tweet about this"
+  ],
+  "required_permissions": [
+    "web.read",
+    "social.post"
+  ],
+  "instructions": [
+    "Read the page first.",
+    "Draft one post of at most 280 characters, counting each link as 23.",
+    "Never post directly: call propose_action with kind post and the exact text, then tell the user it is waiting for approval."
+  ],
+  "signature": {
+    "algorithm": "ed25519",
+    "public_key": "K4+MI7LAcxOd+ZfYjIm5wXlPowc/rpytfSfrgfPs8ak=",
+    "value": "ZTOH/5BfVCe+ARVnnapM1wagFl131tRmWOzGAsU7DrthYx3XaU0p53UXl/r0GVxMP74P/+vnK/teppWWSj0jBw=="
+  }
+}

@@ -1,0 +1,6 @@
+# Pinned model dependencies (git commits). Install with --no-deps:
+#   pip install -e ".[models]" && pip install --no-deps -r requirements-models.txt
+# --no-deps is needed because nexus-ai-sub-nano's own metadata points at subbit main with no commit,
+# which pip would treat as a conflict with the pinned subbit below.
+nexus-ai-sub-nano @ git+https://github.com/fitzyracing1/nexus-ai-sub-nano@7238e791aacc098abd4a2547ae0c82239d4651ec
+subbit @ git+https://github.com/fitzyracing1/subbit@0897ba28133f95cb9eb667ff8a2b120e83eb58a4
