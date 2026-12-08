@@ -1,0 +1,3 @@
+# xai-sdk with the proposed on_unavailable hook (not released upstream yet).
+# Pinned to the fork commit; switch to a released xai-sdk version once the hook is merged upstream.
+xai-sdk @ git+https://github.com/fitzyracing1/xai-sdk-python@e3d1e2e71f1c948e2bfd4bdc0365def662d76d98
