@@ -348,6 +348,10 @@ class ModelPack:
     def ids(self) -> list[str]:
         return [s for s in self._store.ids() if self._store.get(s).seed.category == MODEL_CATEGORY]
 
+    def record(self, seed_id: str) -> dict[str, str]:
+        """The (signed) record fields of one model seed, without rebuilding it. Not verified: use load()."""
+        return dict(self._store.get(seed_id).seed.inputs)
+
     def report(self, seed_id: str) -> ModelReport:
         v = self._store.verdict(seed_id)
         problems = list(v.problems()) if not v.ok else []
