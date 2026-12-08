@@ -135,6 +135,8 @@ def load_config(config_path: str | Path | None = None, *, env: Mapping[str, str]
     def as_path(v: Any, default: Path | None, rel_to: Path) -> Path | None:
         if v is None or v == "":
             return default
+        if str(v) == ":memory:":          # SQLite in-memory queue (nothing for a human to review)
+            return Path(":memory:")
         q = Path(str(v)).expanduser()
         return q if q.is_absolute() else (rel_to / q)
 
